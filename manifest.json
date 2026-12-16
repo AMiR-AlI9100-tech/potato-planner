@@ -1,0 +1,10 @@
+{
+  "name": "POTATO PLANNER",
+  "short_name": "POTATO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#111214",
+  "lang": "fa",
+  "dir": "rtl"
+}

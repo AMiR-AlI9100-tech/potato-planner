@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="POTATO PLANNER — زندگی‌ات را برنامه‌ریزی کن">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>POTATO PLANNER</title>
+</head>
+<body>
+  <section id="splash" class="splash">
+    <div class="splash-mark">🥔</div>
+    <h1>POTATO PLANNER</h1>
+    <p>زندگی‌ات را برنامه‌ریزی کن.</p>
+    <span class="loading-line"></span>
+  </section>
+
+  <section id="lockScreen" class="lock-screen hidden">
+    <div class="lock-card">
+      <div class="brand-small">🥔 POTATO PLANNER</div>
+      <h2>خوش برگشتی!</h2>
+      <p>برای ورود، رمز برنامه را وارد کن.</p>
+      <input id="unlockPassword" type="password" placeholder="رمز عبور" autocomplete="current-password">
+      <button id="unlockBtn" class="primary">ورود</button>
+      <small id="unlockError" class="error"></small>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span>🥔</span><div><b>POTATO</b><small>PLANNER</small></div></div>
+      <nav id="sideNav">
+        <button data-page="home" class="nav-item active">▦ <span>داشبورد</span></button>
+        <button data-page="tasks" class="nav-item">☑ <span>وظایف</span></button>
+        <button data-page="calendar" class="nav-item">▦ <span>تقویم</span></button>
+        <button data-page="habits" class="nav-item">↻ <span>عادت‌ها</span></button>
+        <button data-page="goals" class="nav-item">◎ <span>اهداف</span></button>
+        <button data-page="projects" class="nav-item">▤ <span>پروژه‌ها</span></button>
+        <button data-page="notes" class="nav-item">▧ <span>یادداشت‌ها</span></button>
+        <button data-page="stats" class="nav-item">▥ <span>آمار و گزارش</span></button>
+        <button data-page="focus" class="nav-item">◷ <span>تمرکز</span></button>
+        <button data-page="archive" class="nav-item">▣ <span>آرشیو و سطل زباله</span></button>
+        <button data-page="settings" class="nav-item">⚙ <span>تنظیمات</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> اطلاعات روی همین دستگاه ذخیره می‌شود</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn mobile-only" aria-label="منو">☰</button>
+        <div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">داشبورد</h1></div>
+        <div class="top-actions">
+          <button id="quickAddBtn" class="primary">＋ <span>افزودن سریع</span></button>
+          <button class="avatar" id="profileButton" title="پروفایل">پ</button>
+        </div>
+      </header>
+      <section id="pageContent" class="page-content"></section>
+      <footer> POTATO PLANNER <span>•</span> زندگی‌ات را برنامه‌ریزی کن.</footer>
+    </main>
+  </div>
+
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm">
+      <div class="dialog-head"><h3 id="dialogTitle">افزودن مورد</h3><button class="icon-btn" value="cancel">✕</button></div>
+      <label>عنوان<input id="itemTitle" required maxlength="100" placeholder="عنوان را بنویس..."></label>
+      <label>توضیحات<textarea id="itemDetails" rows="3" placeholder="توضیحات (اختیاری)"></textarea></label>
+      <div class="form-grid">
+        <label>تاریخ<input id="itemDate" type="date"></label>
+        <label>اولویت<select id="itemPriority"><option value="عادی">عادی</option><option value="مهم">مهم</option><option value="فوری">فوری</option><option value="بحرانی">بحرانی</option></select></label>
+      </div>
+      <label>دسته‌بندی<input id="itemCategory" placeholder="مثلاً مدرسه، شخصی، پروژه..."></label>
+      <div class="dialog-actions"><button value="cancel" class="ghost">انصراف</button><button id="saveItem" value="default" class="primary">ذخیره</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="profileDialog">
+    <form method="dialog" id="profileForm">
+      <div class="dialog-head"><h3>پروفایل شخصی</h3><button class="icon-btn" value="cancel">✕</button></div>
+      <label>نام نمایشی<input id="profileName" placeholder="نام شما"></label>
+      <label>درباره من<textarea id="profileBio" rows="2"></textarea></label>
+      <label>عکس پروفایل<input id="profilePhoto" type="file" accept="image/*"></label>
+      <div class="dialog-actions"><button value="cancel" class="ghost">بستن</button><button id="saveProfile" value="default" class="primary">ذخیره</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
